@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Store Id</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <h1>X STORE ID</h1>
+  <div>
+    <a href="#">Beranda</a>
+    <a href="#produk">Produk</a>
+    <a href="#promo">Promo</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</nav>
+
+<!-- Sambutan -->
+<section id="sambutan" class="dark-section">
+  <h2>Selamat Datang di X Store ID</h2>
+  <p>Pusat layanan top-up & langganan murah, cepat, dan terpercaya. Belanja hemat, kualitas tetap nomor satu!</p>
+</section>
+
+<!-- Promo -->
+<section id="promo" class="dark-section">
+  <h2>Promo Spesial</h2>
+  <div class="promo-container">
+    <div class="promo-card"><h3>Capcut Pro</h3><p><s>Rp 10.000</s> <b>Rp 5.000</b></p></div>
+    <div class="promo-card"><h3>Canva Pro</h3><p><s>Rp 5.000</s> <b>Rp 3.000</b></p></div>
+    <div class="promo-card"><h3>Spotify</h3><p><s>Rp 15.000</s> <b>Rp 10.000</b></p></div>
+  </div>
+</section>
+
+<!-- Produk -->
+<section id="produk" class="produk-container">
+  <div class="produk-card">
+    <img src="canva.jpg" alt="Canva Pro">
+    <h3>Canva Pro</h3>
+    <p>Invite 1 Bulan: Rp 3.000</p>
+    <button onclick="order('Canva Pro', 3000)">Beli</button>
+  </div>
+
+  <div class="produk-card">
+    <img src="capcut.jpg" alt="Capcut Pro">
+    <h3>Capcut Pro</h3>
+    <p>Private 1 Bulan: Rp 14.000</p>
+    <button onclick="order('Capcut Pro', 14000)">Beli</button>
+  </div>
+
+  <div class="produk-card">
+    <img src="spotify.png" alt="Spotify">
+    <h3>Spotify</h3>
+    <p>1 Bulan: Rp 10.000</p>
+    <button onclick="order('Spotify', 10000)">Beli</button>
+  </div>
+</section>
+
+<!-- Form Order -->
+<section id="form-section" class="form-section" style="display:none;">
+  <h2>📝 Form Order</h2>
+  <form onsubmit="sendWhatsApp(); return false;">
+    <label>Nama:</label>
+    <input type="text" id="name" required>
+    <label>Catatan (Email, ID, dll):</label>
+    <input type="text" id="note" required>
+    <label>Metode Pembayaran:</label>
+    <select id="payment" onchange="showPaymentInfo()" required>
+      <option value="">-- Pilih --</option>
+      <option value="DANA">DANA</option>
+      <option value="OVO">OVO</option>
+      <option value="QRIS">QRIS</option>
+      <option value="BANK">Bank Transfer (BCA)</option>
+    </select>
+    <div id="payment-info" class="payment-info" style="display:none;"></div>
+    <input type="hidden" id="product">
+    <input type="hidden" id="price">
+    <br>
+    <button type="submit">Kirim Pesanan</button>
+  </form>
+</section>
+
+<!-- Kontak -->
+<section id="kontak" class="contact-section">
+  <h2>Kontak Kami</h2>
+  <p>WhatsApp: <a href="https://api.whatsapp.com/send?phone=6285198993860">+62 851-9899-3860</a></p>
+</section>
+
+<script>
+function order(product, price) {
+  document.getElementById('form-section').style.display = 'block';
+  document.getElementById('product').value = product;
+  document.getElementById('price').value = price;
+  window.scrollTo(0, document.getElementById('form-section').offsetTop);
+}
+
+function showPaymentInfo() {
+  let payment = document.getElementById('payment').value;
+  let infoBox = document.getElementById('payment-info');
+  let infoText = "";
+
+  if (payment === "DANA") {
+    infoText = "💳 Pembayaran via DANA<br>Nomor: 085755083848 (a.n Putra)";
+  } else if (payment === "OVO") {
+    infoText = "💳 Pembayaran via OVO<br>Nomor: 085755083848 (a.n Putra)";
+  } else if (payment === "QRIS") {
+    infoText = "💳 Pembayaran via QRIS<br>Scan QR: <a href='qris.jpg' target='_blank'>Klik untuk scan</a>";
+  } else if (payment === "BANK") {
+    infoText = "🏦 Bank BCA<br>No. Rekening: Coming Soon<br>Sabar ya";
+  }
+
+  if (infoText) {
+    infoBox.innerHTML = infoText;
+    infoBox.style.display = "block";
+  } else {
+    infoBox.style.display = "none";
+  }
+}
+
+function sendWhatsApp() {
+  let name = document.getElementById('name').value;
+  let note = document.getElementById('note').value;
+  let payment = document.getElementById('payment').value;
+  let product = document.getElementById('product').value;
+  let price = document.getElementById('price').value;
+
+  let message = `Halo Admin, saya mau order:%0A` +
+                `Produk: ${product}%0A` +
+                `Harga: Rp ${price}%0A` +
+                `Nama: ${name}%0A` +
+                `Catatan: ${note}%0A` +
+                `Metode Pembayaran: ${payment}`;
+
+  window.open(`https://wa.me/6285198993860?text=${message}`, '_blank');
+}
+</script>
+
+</body>
+</html>
